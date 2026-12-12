@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos 2026 Hackathon: Problem Statements</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16213a;--mute:#5b6577;--line:#dde2ea;--exp:#0f766e;--bon:#d9480f;--tint:#e6f2f1;--btint:#fdeee6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1524;--card:#172036;--ink:#e8ecf5;--mute:#9aa5ba;--line:#2a3652;--exp:#4fd1c0;--bon:#ff9a62;--tint:#14323a;--btint:#3a2a2a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{max-width:960px;margin:0 auto;padding:48px 20px 24px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+header p{color:var(--mute);margin:0;max-width:60ch}
+.legend{display:flex;gap:20px;margin-top:18px;font-size:.9rem;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.85rem;background:var(--card)}
+nav a:hover,nav a:focus-visible{border-color:var(--exp);outline:none}
+main{max-width:960px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:22px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.id{font-weight:700;color:var(--exp);font-size:.9rem}
+h2{margin:2px 0 8px;font-size:1.5rem;line-height:1.25}
+.desc{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:10px;padding:14px 16px}
+.e{background:var(--tint)}.b{background:var(--btint)}
+h3{margin:0 0 8px;font-size:1rem}
+.e h3{color:var(--exp)}.b h3{color:var(--bon)}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding:3px 0 3px 22px;font-size:.95rem}
+li:before{content:"";position:absolute;left:2px;top:.78em;width:9px;height:9px;border-radius:50%}
+.e li:before{background:var(--exp)}
+.b li:before{border:2px solid var(--bon);width:10px;height:10px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+dt{color:var(--mute)}dd{margin:0}
+.note{font-size:.85rem;color:var(--mute);margin:10px 0 0}
+section.side{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel h2{font-size:1.25rem}
+.bar{margin:10px 0}
+.bar div{display:flex;justify-content:space-between;font-size:.92rem}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--exp);margin-top:4px}
+.panel li:before{background:var(--exp)}
+@media(max-width:700px){.cols,section.side{grid-template-columns:1fr}article,.panel{padding:18px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Chronos 2026 Hackathon<br>Problem Statements</h1>
+<p>10 problems to pick from. Each has the minimum features to build, optional bonus features, and a suggested stack. Stacks are suggestions only; use whatever works.</p>
+<div class="legend"><span><b style="color:var(--exp)">●</b> Expected feature</span><span><b style="color:var(--bon)">○</b> Bonus feature</span></div>
+</header>
+<nav><div id="nav"></div></nav>
+<main id="main"></main>
+<main style="padding-top:0">
+<section class="side">
+<div class="panel"><h2>Judging criteria</h2><div id="judge"></div><p class="note">A working, user-friendly solution is valued over unnecessary complexity.</p></div>
+<div class="panel"><h2>Participant guidelines</h2><ul>
+<li>Any language, framework, database or tool is allowed.</li>
+<li>Suggested stacks are recommendations, not requirements.</li>
+<li>Expected features are the minimum functional direction.</li>
+<li>Bonus features are optional and meant to encourage innovation.</li>
+<li>Original features beyond the list are encouraged.</li>
+<li>Demonstrate a working prototype of the core functionality.</li></ul>
+<p class="note">Focus on solving the problem, building a usable prototype, and communicating your idea clearly.</p></div>
+</section>
+</main>
+<script>
+const P=[
+["PS01","Smart Medicine Reminder and Healthcare Assistant","Medicine",
+"Many people struggle to keep up medication schedules, remember doctor appointments, and organise basic health records. Missed doses or appointments make a consistent healthcare routine hard to maintain.",
+["User registration and login","Add medicines with dosage and timing details","Daily, weekly, or custom medicine reminders","Doctor appointment scheduling and reminders","Maintain basic personal health records","View upcoming and completed medication schedules"],
+["AI assistant for basic health-related queries","Family profiles to manage medicines for multiple people","Medicine refill reminders","Downloadable health history report"],
+[["Frontend","React.js / HTML, CSS, JavaScript"],["Backend","Node.js, Express.js"],["Database","MongoDB / PostgreSQL"],["Notifications","Firebase Cloud Messaging"],["Optional AI","Gemini API / OpenAI API"]]],
+["PS02","ReUse: Give Products a Second Life","ReUse",
+"Reusable products like books, clothes, electronics, and household items often get discarded while still useful. Meanwhile, others buy new products without knowing similar items are available nearby.",
+["User registration and login","Upload products with images and descriptions","Categorise books, clothes, electronics, and other items","Options to sell, exchange, or donate products","Search and filter products by category","Contact product owners","Location-based product discovery"],
+["Reward points for donations","AI-based product price suggestions","Product condition detection through images","Recommendations based on user interests","Dashboard showing estimated waste reduced"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB"],["Image storage","Cloudinary"],["Maps","Google Maps API / OpenStreetMap"],["Optional AI","Gemini API"]]],
+["PS03","LifeLink: Emergency Blood Donor Network","LifeLink",
+"In medical emergencies, patients and families may struggle to find suitable blood donors quickly. Finding available donors with the required blood group can be challenging.",
+["User and donor registration","Blood group selection during registration","Search donors by blood group","Location-based donor discovery","Create emergency blood requests","Contact donors with appropriate consent","Update donor availability status"],
+["Emergency notifications to nearby matching donors","Live donor availability updates","Donation history and eligibility tracking","AI-based donor matching","Blood bank integration","Emergency request status tracking"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB / PostgreSQL"],["Maps","Google Maps API"],["Notifications","Firebase Cloud Messaging"],["Optional AI","Gemini API"]]],
+["PS04","WasteWise: Intelligent Waste Identification","WasteWise",
+"Improper waste segregation is a major environmental concern. Many people can't tell recyclable, biodegradable, and non-recyclable waste apart, which leads to wrong disposal and lower recycling efficiency.",
+["Capture or upload waste images","Identify and classify waste materials","Classify waste as recyclable, biodegradable, or non-recyclable","Display disposal instructions","Provide recycling information","Show nearby waste collection centres"],
+["Custom waste classification model","AI-powered reuse suggestions","Reward points for responsible disposal","Waste collection request facility","Recycling activity dashboard","Multilingual voice assistance"],
+[["Frontend","React.js"],["Backend","Python, Flask / FastAPI"],["Database","MongoDB"],["Machine learning","TensorFlow / PyTorch"],["Computer vision","OpenCV"],["Maps","Google Maps API"],["Optional AI","Gemini API"]]],
+["PS05","KrishiMitra: Digital Assistant for Farmers","KrishiMitra",
+"Farmers may struggle to access reliable agricultural information, identify crop diseases, and find solutions to crop problems. Language barriers and limited digital access make this harder.",
+["Farmer registration and profiles","Display basic crop information","Weather information","Crop disease information and solutions","Crop care recommendations","Multilingual interface","Search information by crop name"],
+["Crop disease detection through images","Voice-based interaction","AI-powered farming assistant","Location-based crop recommendations","Fertiliser and irrigation recommendations","Local market price information"],
+[["Frontend","React.js"],["Backend","Python, FastAPI / Node.js"],["Database","MongoDB"],["Machine learning","TensorFlow / PyTorch"],["Weather","OpenWeather API"],["Translation","Google Translate API"],["Optional AI","Gemini API"]]],
+["PS06","PocketPilot: Student Expense Tracker","PocketPilot",
+"Students often get a fixed amount of pocket money but struggle to manage daily expenses. Without tracking and budgeting, they overspend without knowing where the money goes.",
+["User registration and login","Add, edit, and delete daily expenses","Categorise expenses: food, travel, shopping, education","Weekly and monthly expense summaries","Set personal spending limits","Display spending charts and statistics"],
+["AI-powered money-saving suggestions","Predict monthly expenses from spending history","Overspending alerts","Savings goals and progress tracking","Financial health score","Receipt scanning to extract expense details"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB / PostgreSQL"],["Charts","Chart.js / Recharts"],["Optional AI","Gemini API / OpenAI API"],["Receipt scanning","Tesseract OCR"]]],
+["PS07","NoteNest: Collaborative Student Learning Platform","NoteNest",
+"Students struggle to find organised, reliable study materials, notes, assignments, and academic resources. Useful material is scattered across platforms, so it's hard to access and share.",
+["Student registration and login","Upload and download notes and assignments","Subject-wise categorisation","Search and filter study materials","Rate and review uploaded resources","Bookmark useful materials","User profiles"],
+["AI-powered note summarisation","Generate quizzes from uploaded PDFs","Chatbot that answers questions from uploaded materials","Automatic topic and subject detection","Collaborative study groups","Leaderboard for contributors"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB"],["File storage","Cloudinary / Firebase Storage"],["PDF processing","Python, PyMuPDF"],["Optional AI","Gemini API / OpenAI API"]]],
+["PS08","Waste to Worth: Creative Waste Reuse Assistant","Waste to Worth",
+"Household and everyday waste is often thrown away without exploring reuse. Many people lack ideas for turning commonly discarded materials into useful or creative products.",
+["Upload or capture waste material images","Identify the type of material","Display creative reuse suggestions","Provide step-by-step DIY instructions","Recommend recycling alternatives","Allow users to share creative projects"],
+["AI-powered image recognition","Personalised DIY ideas based on available materials","Difficulty and cost estimation","Video tutorials","Community section for sharing ideas","Environmental impact tracking"],
+[["Frontend","React.js"],["Backend","Python, Flask / FastAPI"],["Database","MongoDB"],["Image processing","OpenCV"],["AI","Gemini API / OpenAI API"],["Image storage","Cloudinary"]]],
+["PS09","TeamFinder: Find Your Project Partner","TeamFinder",
+"Students in hackathons, coding competitions, and college projects may struggle to find teammates with the right skills and complementary interests, especially without an established network.",
+["Student registration and profile creation","Add technical skills and areas of interest","Create and publish project requirements","Search students based on skills","Send and receive team invitations","Display projects and open team positions","Basic messaging between students"],
+["AI-powered teammate recommendations","Match students based on complementary skills","Team compatibility score","GitHub profile integration","Project collaboration workspace","Team formation suggestions"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB"],["Authentication","JWT"],["Real-time","Socket.io"],["Optional AI","Gemini API / OpenAI API"],["GitHub API","Profile integration"]]],
+["PS10","LocalPro: Local Service Provider Discovery Platform","LocalPro",
+"Finding reliable local service providers like electricians, plumbers, mechanics, and appliance repair technicians is difficult. People depend on personal references and have no central place to compare providers.",
+["Customer and service provider registration","Service provider profiles","Category-wise service listings","Search and filter services by location","Display provider contact information","Customer ratings and reviews","Basic service booking"],
+["Real-time provider availability","Map-based provider discovery","AI-powered provider recommendations","Estimated service cost calculator","Online booking and payment integration","Booking status notifications","Verified provider badges"],
+[["Frontend","React.js"],["Backend","Node.js, Express.js"],["Database","MongoDB"],["Maps","Google Maps API / OpenStreetMap"],["Authentication","JWT"],["Real-time","Socket.io"],["Optional AI","Gemini API"]]]
+];
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("nav").innerHTML=P.map(p=>`<a href="#${p[0]}">${p[0]} ${p[2]}</a>`).join("");
+document.getElementById("main").innerHTML=P.map(p=>`<article id="${p[0]}"><div class="id">${p[0]}</div><h2>${p[1]}</h2><p class="desc">${p[3]}</p>
+<div class="cols"><div class="box e"><h3>Expected features</h3><ul>${li(p[4])}</ul></div><div class="box b"><h3>Bonus features</h3><ul>${li(p[5])}</ul></div></div>
+<dl>${p[6].map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join("")}</dl></article>`).join("");
+document.getElementById("judge").innerHTML=[["Innovation and creativity",13],["Problem understanding and relevance",9],["Functionality and implementation",13],["Technical implementation",9],["UI/UX and user experience",8],["Presentation and demonstration",8],["Ownership of the code",40]].map(j=>`<div class="bar"><div><span>${j[0]}</span><b>${j[1]} marks</b></div><i style="width:${j[1]*2.5}%"></i></div>`).join("")+`<div class="bar" style="border-top:1px solid var(--line);padding-top:10px"><div><b>Total</b><b>100 marks</b></div></div>`;
+</script>
+</body>
+</html>
